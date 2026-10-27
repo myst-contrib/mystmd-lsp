@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { findProjectRoot } from './root.ts';
+import { findProjectRoot, pathOf } from './root.ts';
 import { tmpWorkspace } from './test-helpers.ts';
 
 test('the project is the nearest myst.yml at or below the workspace folder', (t) => {
@@ -24,4 +24,10 @@ test('the project is the nearest myst.yml at or below the workspace folder', (t)
   const inner = join(top, 'inner'); // a workspace folder inside another: the inner one is the ceiling
   assert.equal(findProjectRoot(join(inner, 'x'), [top, inner]), undefined);
   assert.equal(findProjectRoot(join(inner, 'x'), [top]), top);
+});
+
+test('pathOf: a file, a notebook cell, and a cell in a remote VS Code', () => {
+  assert.equal(pathOf('file:///a/b%20c.md'), '/a/b c.md');
+  assert.equal(pathOf('vscode-notebook-cell:/a/nb.ipynb#W0sZmlsZQ%3D%3D'), '/a/nb.ipynb');
+  assert.equal(pathOf('vscode-notebook-cell://127.0.0.1:8092/a/nb.ipynb#W0sdnNjb2RlLXJlbW90ZQ%3D%3D'), '/a/nb.ipynb');
 });

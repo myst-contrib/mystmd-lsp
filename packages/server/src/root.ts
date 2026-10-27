@@ -53,5 +53,6 @@ export function workspaceFiles(dir: string, pattern = /\.(md|ipynb)$/): string[]
 /**
  * A document's path. Notebook cells are documents with the notebook's path and a fragment for the cell:
  * `file:///nb.ipynb#<cell id>` from JupyterLab, `vscode-notebook-cell:/nb.ipynb#...` from VS Code.
+ * A remote VS Code, such as code-server, puts its host in a cell's address (`vscode-notebook-cell://host:port/nb.ipynb#...`), so this keeps only the path.
  */
-export const pathOf = (uri: string) => fileURLToPath('file:' + uri.slice(uri.indexOf(':') + 1));
+export const pathOf = (uri: string) => fileURLToPath('file://' + new URL(uri).pathname);
