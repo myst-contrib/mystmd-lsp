@@ -111,7 +111,7 @@ The site deploys to GitHub Pages when `main` changes.
 
 ## Record the demo video
 
-The demo video at the top of the README and the docs is an attachment on [issue #2](https://github.com/choldgraf/mystmd-lsp/issues/2), not a file in git.
+The demo video at the top of the README and the docs is an attachment on [issue #2](https://github.com/myst-contrib/mystmd-lsp/issues/2), not a file in git.
 mystmd can't show a remote video in a figure yet ([mystmd#3100](https://github.com/jupyter-book/mystmd/issues/3100)).
 So `npm run docs` and `npm run docs:live` first run `npm run docs:videos`, which downloads it into `docs/videos/`.
 It skips the download when the video is already there, so delete `docs/videos/vscode.mp4` to download the attached one again.

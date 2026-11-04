@@ -29,7 +29,7 @@
     "myst-common": "^1.10.1",
     "myst-spec": "^0.0.6",
     "mystmd": "^1.11.0",
-    "mystmd-client": "github:choldgraf/mystmd-client",
+    "mystmd-client": "github:myst-contrib/mystmd-client",
     "punycode": "^2.3.1",
     "typescript": "^7.0.2",
     "vscode-languageserver": "^10.1.2",
@@ -45,6 +45,6 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/choldgraf/mystmd-lsp.git"
+    "url": "git+https://github.com/myst-contrib/mystmd-lsp.git"
   }
 }

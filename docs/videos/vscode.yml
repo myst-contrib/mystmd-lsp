@@ -14,7 +14,7 @@ sh: |
   CS=/tmp/mystmd-lsp-code-server
   test -x $CS/bin/code-server || curl -fsSL https://code-server.dev/install.sh | sh -s -- --method=standalone --prefix=$CS
   test -f $CS/myst-syntax.vsix || (
-    rm -rf $CS/myst-syntax && git clone --depth 1 https://github.com/choldgraf/myst-syntax $CS/myst-syntax
+    rm -rf $CS/myst-syntax && git clone --depth 1 https://github.com/myst-contrib/myst-syntax $CS/myst-syntax
     cd $CS/myst-syntax && npm ci && npm run package -w packages/vscode && cp packages/vscode/myst-syntax.vsix $CS/
   )
   npm run package -w packages/vscode

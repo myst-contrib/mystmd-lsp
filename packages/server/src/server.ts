@@ -14,7 +14,7 @@ import { readReferences, syncXrefs, type XrefProject } from './xref.ts';
 
 const args = parseArgs({ strict: false, options: { 'content-server': { type: 'string' }, root: { type: 'string' }, 'no-myst': { type: 'boolean' }, execute: { type: 'boolean' }, help: { type: 'boolean', short: 'h' } } }).values as { 'content-server'?: string; root?: string; 'no-myst'?: boolean; execute?: boolean; help?: boolean };
 if (args.help) {
-  console.log('Usage: mystmd-lsp --stdio [--root=path/to/project] [--content-server=URL] [--no-myst] [--execute]\nSee https://chrisholdgraf.com/mystmd-lsp/configuration');
+  console.log('Usage: mystmd-lsp --stdio [--root=path/to/project] [--content-server=URL] [--no-myst] [--execute]\nSee https://contrib.mystmd.org/mystmd-lsp/configuration');
   process.exit(0);
 }
 if (args.root) args.root = resolve(args.root); // compared with document paths
@@ -27,7 +27,7 @@ const notebooks = new NotebookDocuments(TextDocument);
 const cells = notebooks.cellTextDocuments;
 let workspace: ClientCapabilities['workspace'];
 // Push diagnostics until the client first pulls, since @codemirror/lsp-client says it pulls but never does.
-// See docs/editors.md#how-warnings-reach-your-editor and https://github.com/choldgraf/mystmd-lsp/issues/1.
+// See docs/editors.md#how-warnings-reach-your-editor and https://github.com/myst-contrib/mystmd-lsp/issues/1.
 let push = true;
 // The workspace folders, which findProjectRoot never searches above.
 let ceilings: string[] = [];

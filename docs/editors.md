@@ -8,8 +8,8 @@ If warnings don't show up, see [](troubleshooting.md).
 
 ## VS Code
 
-Install the [MyST Language Server](https://github.com/choldgraf/mystmd-lsp/tree/main/packages/vscode) extension.
-It runs a bundled copy of this server for Markdown files and notebook Markdown cells, and installs [MyST Syntax](https://github.com/choldgraf/myst-syntax) for highlighting.
+Install the [MyST Language Server](https://github.com/myst-contrib/mystmd-lsp/tree/main/packages/vscode) extension.
+It runs a bundled copy of this server for Markdown files and notebook Markdown cells, and installs [MyST Syntax](https://github.com/myst-contrib/myst-syntax) for highlighting.
 [MyST Author](https://chrisholdgraf.com/myst-author/) adds a live preview on top of it.
 
 ## JupyterLab
@@ -30,7 +30,7 @@ c.LanguageServerManager.language_servers = {
 }
 ```
 
-The repository's [Binder config](https://github.com/choldgraf/mystmd-lsp/blob/main/binder/jupyter_server_config.py) is a working copy of this, on the demo project.
+The repository's [Binder config](https://github.com/myst-contrib/mystmd-lsp/blob/main/binder/jupyter_server_config.py) is a working copy of this, on the demo project.
 
 jupyterlab-lsp doesn't send notebook Markdown cells to a language server, so cells only get this server through MyST Author.
 
