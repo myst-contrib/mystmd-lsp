@@ -74,10 +74,12 @@ LSP has two ways to deliver warnings (diagnostics).
 With push, the server sends them on its own whenever a page changes.
 With pull, the editor asks the server for them.
 
-The server pushes warnings until your editor first pulls them.
-Then it stops pushing, so you don't see each warning twice.
-It waits for a real pull rather than trusting the editor's `textDocument.diagnostic` capability.
-That's because `@codemirror/lsp-client` advertises that capability but never pulls.
+If your editor declares the `textDocument.diagnostic` capability, the server waits for it to pull.
+Otherwise the server pushes.
+It never does both, so you don't see a warning twice.
+
+`@codemirror/lsp-client` before 6.3.1 declares that capability but never pulls, so it shows no warnings.
+Upgrade it to fix that.
 
 An editor can also pull warnings for the whole workspace.
 Then it gets them for pages and notebook Markdown cells on disk, not just open ones, across every project in the window.

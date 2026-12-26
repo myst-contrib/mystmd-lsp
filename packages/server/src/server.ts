@@ -26,8 +26,7 @@ const documents = new TextDocuments(TextDocument);
 const notebooks = new NotebookDocuments(TextDocument);
 const cells = notebooks.cellTextDocuments;
 let workspace: ClientCapabilities['workspace'];
-// Push diagnostics until the client first pulls, since @codemirror/lsp-client says it pulls but never does.
-// See docs/editors.md#how-warnings-reach-your-editor and https://github.com/myst-contrib/mystmd-lsp/issues/1.
+// Whether to push diagnostics, which is only for clients that don't pull them. See docs/editors.md#how-warnings-reach-your-editor.
 let push = true;
 // The workspace folders, which findProjectRoot never searches above.
 let ceilings: string[] = [];
@@ -117,6 +116,7 @@ connection.onInitialize((params) => {
   // resolve() drops a trailing slash, so a folder compares equal to the dirname() of its files.
   ceilings = (params.workspaceFolders?.map((f) => f.uri) ?? (params.rootUri ? [params.rootUri] : [])).map((uri) => resolve(fileURLToPath(uri)));
   workspace = params.capabilities.workspace;
+  push = !params.capabilities.textDocument?.diagnostic;
   return {
     capabilities: {
       textDocumentSync: TextDocumentSyncKind.Incremental,
@@ -172,19 +172,8 @@ connection.onWorkspaceSymbol(async ({ query }) => {
   return (await all()).flatMap((e) => e.service.workspaceSymbols({ query })).sort((a, b) => exact(b.name) - exact(a.name));
 });
 connection.onDocumentSymbol(onDocument((s, p) => s.documentSymbols(p)));
-// The first pull stops the pushes, and clears what was pushed before it.
-const pulled = () => {
-  if (push) for (const { uri } of [...documents.all(), ...cells.all()]) connection.sendDiagnostics({ uri, diagnostics: [] });
-  push = false;
-};
-connection.languages.diagnostics.on(async (p) => {
-  pulled();
-  return { kind: 'full', items: (await serviceFor(p.textDocument.uri))?.diagnostics(p.textDocument.uri) ?? [] };
-});
-connection.languages.diagnostics.onWorkspace(async () => {
-  pulled();
-  return { items: (await all()).flatMap((e) => e.service.workspaceDiagnostics().items) };
-});
+connection.languages.diagnostics.on(async (p) => ({ kind: 'full', items: (await serviceFor(p.textDocument.uri))?.diagnostics(p.textDocument.uri) ?? [] }));
+connection.languages.diagnostics.onWorkspace(async () => ({ items: (await all()).flatMap((e) => e.service.workspaceDiagnostics().items) }));
 
 // Diagnostics are sent when the project changes (after the service re-parses an edited document), not on every keystroke.
 // Every document in a project is kept, page or not, so one that becomes a page after a rebuild has its text.
